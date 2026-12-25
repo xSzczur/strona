@@ -2,7 +2,7 @@
 // Wklej pełny link HTTPS do koszyka produktu z Naffy lub Easycart.
 window.oferta = {
   koszyk: "",
-  cenaPLN: null, // liczba w złotych (z kropką dziesiętną)
+  cenaPLN: 29.90, // liczba w złotych (z kropką dziesiętną)
   dostawa: "", // potwierdzony opis dostępu do pliku po płatności
   sprzedawca: "",
   kontakt: "",

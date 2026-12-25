@@ -45,14 +45,13 @@ for (const [id, url] of Object.entries(docs)) {
 const ready = secure(config.koszyk) && priced && config.dostawa.trim() &&
   config.sprzedawca.trim() && config.kontakt.trim() && Object.values(docs).every(secure);
 if (ready) {
-  all('.buy').forEach(link => link.href = config.koszyk);
-} else {
-  const demo = one('#demo');
-  one('#oferta .buy').addEventListener('click', event => {
-    event.preventDefault();
-    demo.showModal();
+  one('#notice').remove();
+  one('.legal').style.removeProperty('display');
+  one('#oferta .label').textContent = 'E-book PDF · 31 stron';
+  all('.buy').forEach(link => {
+    link.href = config.koszyk;
+    link.textContent = 'Kup teraz';
   });
-  one('#demo a').addEventListener('click', () => demo.close());
 }
 
 const viewer = one('#viewer');
