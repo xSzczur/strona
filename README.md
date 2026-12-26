@@ -9,13 +9,13 @@ Z katalogu repozytorium uruchom `python3 -m http.server 4173 --directory public`
 ## Włączenie sprzedaży
 
 1. W Naffy lub Easycart utwórz produkt cyfrowy, ustaw cenę w PLN, płatności i automatyczne udostępnienie pliku po płatności. Pełny PDF umieść wyłącznie po stronie platformy jako plik produktu z kontrolą dostępu. Nie umieszczaj go w Git ani na hostingu strony.
-2. Przygotuj dane sprzedawcy, kontakt oraz obowiązujące dokumenty. Opublikuj je pod adresami HTTPS.
-3. W pliku [public/oferta.js](public/oferta.js) wpisz w polu `koszyk` bezpośredni adres HTTPS koszyka tego produktu. W `cenaPLN` wpisz liczbę zgodną z ceną w koszyku. W `dostawa` wpisz pełne zdanie opisujące potwierdzony sposób odbioru PDF. Uzupełnij wszystkie pozostałe pola. To publiczny plik, nigdy nie umieszczaj w nim sekretów ani linku do płatnego PDF.
-4. Dopóki brakuje wymaganych pól, przyciski prowadzą do oferty lub komunikatu demonstracyjnego. Po uzupełnieniu wszystkie prowadzą bezpośrednio do koszyka. Sprawdź ręcznie poprawność adresów, dokumentów, ceny, wymaganych zgód, obsługi zamówienia i dostarczenia pliku w trybie testowym platformy. Strona sama nie przetwarza płatności ani danych klientów.
+2. Podaj dane sprzedawcy i kontakt oraz udostępnij regulamin, politykę prywatności i informacje o prawach konsumenta w procesie zakupu. Sprawdź, czy po opłaceniu zamówienia klient automatycznie otrzymuje e-book na podany adres e-mail, zgodnie z FAQ.
+3. W [public/oferta.js](public/oferta.js) wklej pełny adres HTTPS koszyka produktu w Naffy między cudzysłowy w `window.linkNaffy`. To publiczny plik. Nie wpisuj tam kluczy API ani adresu płatnego PDF.
+4. Bez poprawnego adresu trzy przyciski prowadzą do oferty, a ostatni jest nieaktywny. Po zapisaniu linku i wdrożeniu strony wszystkie cztery prowadzą do koszyka. Przetestuj zakup i dostarczenie pliku. Sprawdź zgodność ceny w Naffy z ceną 29,90 zł w `public/index.html`.
 
 ## Netlify
 
-Połącz repozytorium z Netlify i wybierz gałąź zawierającą projekt. Pozostaw puste pole komendy budowania. Plik `netlify.toml` definiuje katalog publikacji `public` oraz nagłówki bezpieczeństwa. Sprawdź wersję demonstracyjną przed uruchomieniem sprzedaży. Po zmianach konfiguracji wdróż stronę ponownie.
+Połącz repozytorium z Netlify i wybierz gałąź zawierającą projekt. Pozostaw puste pole komendy budowania. Plik `netlify.toml` definiuje katalog publikacji `public` oraz nagłówki bezpieczeństwa. Po zmianach konfiguracji wdróż stronę ponownie.
 
 ## Materiały
 

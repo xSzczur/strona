@@ -18,39 +18,21 @@ document.addEventListener('keydown', event => {
   }
 });
 
-const config = window.oferta;
-function secure(link) {
+function checkoutUrl(link) {
   try {
     const url = new URL(link);
-    return url.protocol === 'https:' && !url.username && !url.password;
+    if (url.protocol === 'https:' && !url.username && !url.password) return url.href;
   } catch {
-    return false;
+    return null;
   }
 }
-const priced = Number.isFinite(config.cenaPLN) && config.cenaPLN > 0;
-if (priced) {
-  one('#price').textContent = config.cenaPLN.toLocaleString('pl-PL', {style:'currency', currency:'PLN'});
-}
-if (config.dostawa) all('.delivery').forEach(p => p.textContent = config.dostawa);
-if (config.sprzedawca) one('#seller').textContent = config.sprzedawca;
-if (config.kontakt) one('#contact').textContent = config.kontakt;
-const docs = {terms:config.regulamin, privacy:config.prywatnosc, rights:config.prawaKonsumenta};
-for (const [id, url] of Object.entries(docs)) {
-  if (!secure(url)) continue;
-  const link = document.createElement('a');
-  link.href = url;
-  link.textContent = 'Otwórz dokument';
-  one('#' + id).replaceChildren(link);
-}
-const ready = secure(config.koszyk) && priced && config.dostawa.trim() &&
-  config.sprzedawca.trim() && config.kontakt.trim() && Object.values(docs).every(secure);
-if (ready) {
-  one('#notice').remove();
-  one('.legal').style.removeProperty('display');
-  one('#oferta .label').textContent = 'E-book PDF · 31 stron';
+
+const checkout = checkoutUrl(window.linkNaffy);
+if (checkout) {
   all('.buy').forEach(link => {
-    link.href = config.koszyk;
-    link.textContent = 'Kup teraz';
+    link.href = checkout;
+    link.removeAttribute('aria-disabled');
+    link.removeAttribute('role');
   });
 }
 

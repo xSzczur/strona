@@ -39,7 +39,8 @@ nav a:hover,summary:hover{color:var(--green);text-decoration:underline;text-unde
 .btn{display:inline-flex;justify-content:center;gap:12px;background:var(--ink);border:1.5px solid var(--ink);color:white;border-radius:99px;padding:0 32px;height:58px;font-weight:700;line-height:1.2;transition:background .22s,transform .22s,box-shadow .22s}
 .btn.small{height:46px;font-size:16px;padding:0 24px;gap:10px}
 .outline{color:var(--ink);background:transparent;padding:0 25px}
-.btn:hover{box-shadow:0 6px 16px #103d3026;transform:translateY(-2px);background:#14604a}
+.btn[aria-disabled]{cursor:default}
+.btn:where([href]):hover{box-shadow:0 6px 16px #103d3026;transform:translateY(-2px);background:#14604a}
 .outline:hover{background:#ffffff80}
 .hero{background:#daf2de url(img/mieta.webp) repeat;background-size:620px;position:relative;overflow:hidden}
 .hero:before{content:'';position:absolute;inset:0;background:linear-gradient(100deg,#edfaeaa6,transparent 71%)}
@@ -57,6 +58,7 @@ h1 em:after{content:'';position:absolute;bottom:-.12em;right:0;width:79%;height:
 p{color:var(--body);text-wrap:pretty}
 .intro p{font-size:clamp(18px,1.43vw,21px);line-height:1.53;max-width:min(96%,505px);margin:32px 0 29px}
 .actions{gap:16px}
+.buy{white-space:nowrap}
 .actions .buy{min-width:181px;gap:18px}
 .facts{list-style:none;padding:0;margin-top:32px;font-size:15px;font-weight:650}
 .facts li{gap:8px;line-height:1.15;padding:0 18px}
@@ -130,18 +132,9 @@ summary:after{content:'+';font-size:24px;font-weight:500;line-height:1}
 details[open] summary:after{content:'−'}
 details p{font-size:16px;padding-bottom:22px;overflow-wrap:anywhere}
 footer .wrap{padding:42px 0}
-.legal{margin-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
-.legal details{font-size:14px;max-width:100%;border:0}
-.legal summary:after{font-size:18px}
-.legal p{max-width:320px;font-size:14px}
-.legal a{text-decoration:underline}
 dialog{border:none;color:var(--ink);padding:0;border-radius:20px;max-width:94vw;background:var(--cream)}
 dialog::backdrop{background:#06251fe0}
 body:has(dialog[open]){overflow:hidden}
-#demo{width:510px;padding:48px 32px 34px}
-#demo h2{font-size:32px}
-#demo p{margin:22px 0}
-#demo .close{position:absolute;right:14px;top:14px}
 #viewer{width:min(94vw,calc(60dvh + 28px));max-height:96dvh}
 .tools{justify-content:space-between;padding:6px 10px;font-weight:700}
 .tools button,.close{width:42px;height:42px;display:grid;place-items:center;border-radius:50%}
@@ -152,6 +145,7 @@ body:has(dialog[open]){overflow:hidden}
 @media(min-width:1650px){
   .scene:before{right:calc((100vw - 1180px) / -2);mask-image:linear-gradient(to right,transparent,#000 28%,#000 100%)}
 }
+@media(max-width:1200px){.actions .cta-price{display:none}}
 @media(max-width:1100px){
   .wrap{width:90%}
   .bar{height:76px}
@@ -244,9 +238,6 @@ body:has(dialog[open]){overflow:hidden}
   #oferta .delivery{margin-inline:auto}
   #faq br{display:none}
   #faq em:before{content:' '}
-  .legal{display:block}
-  .legal summary{padding:10px 0}
-  .legal p{max-width:none}
 }
 @media(max-width:560px){
   .brand{font-size:20px;letter-spacing:-1px}
@@ -268,8 +259,6 @@ body:has(dialog[open]){overflow:hidden}
   .facts .ico{width:15px}
   .tools{padding:4px}
   .tools span{font-size:14px}
-  #demo{padding:50px 18px 26px}
-  #demo h2{font-size:26px}
 }
 @media(prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
